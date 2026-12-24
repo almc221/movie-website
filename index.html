@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101116" />
+  <meta name="description" content="Discover your next favourite film." />
+  <title>FRAME — Find your next film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Frame home"><span class="brand-mark">F</span>FRAME<span class="brand-period">.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#discover">Discover</a>
+      <a href="#trending">Trending</a>
+      <a href="#watchlist">My watchlist <span class="watchlist-count" id="watchlistCount">0</span></a>
+    </nav>
+    <button class="avatar-button" id="profileButton" aria-label="Profile">O</button>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT MOVIE NIGHT STARTS HERE</p>
+        <h1>Stories worth<br><em>staying up</em> for.</h1>
+        <p class="hero-description">A hand-picked corner of cinema. Find something brilliant, save it for later, and let the next story find you.</p>
+        <a class="primary-button" href="#trending">Explore films <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" role="img" aria-label="Cinematic mountain landscape at dusk">
+        <div class="hero-art-overlay"></div>
+        <div class="hero-caption"><span>01 / FEATURED FRAME</span><strong>THE ART OF GETTING LOST</strong></div>
+        <div class="hero-stamp">CINEMA<br>IS A FEELING.</div>
+      </div>
+      <div class="hero-index">SCROLL TO DISCOVER <span>↓</span></div>
+    </section>
+
+    <section class="catalog-section" id="trending">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE GOOD STUFF</p><h2>Find your <em>frame.</em></h2></div>
+        <p class="section-note">A little bit of everything.<br>All worth your time.</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search titles, directors, moods..." autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort by</label>
+          <select id="sortSelect"><option value="popular">Popular</option><option value="rating">Top rated</option><option value="year">Newest</option></select>
+        </div>
+      </div>
+      <div class="genre-list" id="genreFilters" aria-label="Filter by genre">
+        <button class="genre-chip selected" data-genre="All">All films</button>
+        <button class="genre-chip" data-genre="Drama">Drama</button>
+        <button class="genre-chip" data-genre="Sci-Fi">Sci-fi</button>
+        <button class="genre-chip" data-genre="Thriller">Thriller</button>
+        <button class="genre-chip" data-genre="Adventure">Adventure</button>
+        <button class="genre-chip" data-genre="Comedy">Comedy</button>
+      </div>
+
+      <div class="results-meta"><span id="resultsLabel">CURATED FOR YOU</span><span id="resultCount">06 FILMS</span></div>
+      <div class="movie-grid" id="movieGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>◌</span><h3>No frames found.</h3><p>Try another title or genre. The perfect film is out there.</p></div>
+    </section>
+
+    <section class="watchlist-section" id="watchlist">
+      <div><p class="eyebrow">KEEP IT CLOSE</p><h2>Your watchlist<span class="brand-period">.</span></h2><p class="watchlist-subtitle">The films you don't want to forget.</p></div>
+      <button class="text-button" id="showWatchlist">View saved films <span>↗</span></button>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="#"><span class="brand-mark">F</span>FRAME<span class="brand-period">.</span></a><span>MADE FOR THE LOVE OF STORIES.</span><span>© 2026 FRAME</span></footer>
+
+  <dialog class="movie-dialog" id="movieDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close details">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
